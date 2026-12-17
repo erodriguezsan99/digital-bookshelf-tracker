@@ -3,7 +3,6 @@
 // Date: December 4, 2026
 // Description: Stub for the testing code. Will check Book and Bookshelf behavior.
 
-package bookshelf;
 
 public class BookshelfTest {
 
