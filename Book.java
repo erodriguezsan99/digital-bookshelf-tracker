@@ -1,9 +1,7 @@
 // Project: Digital Bookshelf & Reading Progress Tracker
 // Author: Edgar Rodriguez
-// Date: December 4, 2026
-// Description: Stub for the Book class. Stores the details of one book and its reading progress.
-
-package bookshelf;
+// Date: December 17, 2026
+// Description: Stores the details of one book and keeps track of how much of it has been read.
 
 public class Book {
     private String title;
@@ -18,14 +16,14 @@ public class Book {
         this("", "", "", "", 0, 0);
     }
 
-    // Creates a book with all of its details filled in
+    // Creates a book with all of its details filled in (pages are kept in a valid range)
     public Book(String title, String author, String isbn, String category, int totalPages, int pagesRead) {
         this.title = title;
         this.author = author;
         this.isbn = isbn;
         this.category = category;
-        this.totalPages = totalPages;
-        this.pagesRead = pagesRead;
+        this.totalPages = Math.max(0, totalPages);
+        this.pagesRead = Math.min(Math.max(0, pagesRead), this.totalPages);
     }
 
     // Returns the book title
@@ -73,9 +71,12 @@ public class Book {
         return totalPages;
     }
 
-    // Sets the total number of pages
+    // Sets the total number of pages and trims pages read if it is now too high
     public void setTotalPages(int totalPages) {
-        this.totalPages = totalPages;
+        this.totalPages = Math.max(0, totalPages);
+        if (pagesRead > this.totalPages) {
+            pagesRead = this.totalPages;
+        }
     }
 
     // Returns the number of pages read so far
@@ -83,8 +84,38 @@ public class Book {
         return pagesRead;
     }
 
-    // Sets the number of pages read so far
+    // Sets the pages read, keeping it between 0 and the total pages
     public void setPagesRead(int pagesRead) {
-        this.pagesRead = pagesRead;
+        this.pagesRead = Math.min(Math.max(0, pagesRead), totalPages);
+    }
+
+    // Returns reading progress as a percentage from 0 to 100
+    public double getProgressPercent() {
+        if (totalPages == 0) {
+            return 0;
+        }
+        return 100.0 * pagesRead / totalPages;
+    }
+
+    // Returns true when every page has been read
+    public boolean isFinished() {
+        return totalPages > 0 && pagesRead >= totalPages;
+    }
+
+    // Returns "Finished", "Reading", or "Not Started" based on progress
+    public String getStatus() {
+        if (isFinished()) {
+            return "Finished";
+        }
+        if (pagesRead > 0) {
+            return "Reading";
+        }
+        return "Not Started";
+    }
+
+    // Returns the book as text in the form "Title by Author"
+    @Override
+    public String toString() {
+        return title + " by " + author;
     }
 }
