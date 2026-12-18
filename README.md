@@ -36,7 +36,23 @@ The Digital Bookshelf & Reading Progress Tracker is a desktop application writte
 - If something is not valid (like letters where a number is needed, or no book selected), a message pops up.
 
 ## How to Run
-To be added once the application is built.
+You need a JDK (Java Development Kit), version 11 or newer. To check, open a terminal and type `javac -version`.
+
+1. Download or unzip this folder.
+2. Open a terminal in the folder (the one that has `Main.java` in it).
+3. Compile everything:
+   ```
+   javac *.java
+   ```
+4. Start the app:
+   ```
+   java Main
+   ```
+
+To run the tests instead:
+```
+java BookshelfTest
+```
 
 ## Screenshots
 Screenshots of the running app will go in the `media` folder.
